@@ -24,7 +24,7 @@ def home():
             }
             .card {
                 background: #1e293b;
-                padding: 40px 60px;
+                padding: 40px 70px;
                 border-radius: 16px;
                 text-align: center;
                 border: 1px solid #334155;
