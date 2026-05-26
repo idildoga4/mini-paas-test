@@ -2,7 +2,7 @@
 <html>
 <head>
 
-    <title>Mini PaaS Notes</title>
+    <title>Mini PaaS Dashboard</title>
 
     <link rel="stylesheet" href="/style.css">
 
@@ -10,30 +10,77 @@
 
 <body>
 
-    <div class="container">
+<div class="layout">
 
-        <h1> Mini PaaS Notes App</h1>
+    <aside class="sidebar">
 
-        <div class="info">
+        <h2> Mini PaaS</h2>
 
-            <div>
-                <strong>Environment:</strong>
-                <%= environment %>
+        <div class="sidebar-section">
+
+            <div>Environment</div>
+            <strong><%= environment %></strong>
+
+        </div>
+
+        <div class="sidebar-section">
+
+            <div>Version</div>
+            <strong><%= version %></strong>
+
+        </div>
+
+        <div class="sidebar-section">
+
+            <div>Hostname</div>
+            <strong><%= hostname %></strong>
+
+        </div>
+
+        <div class="sidebar-section">
+
+            <div>Uptime</div>
+            <strong><%= uptime %></strong>
+
+        </div>
+
+        <div class="sidebar-section">
+
+            <div>Memory Usage</div>
+            <strong><%= memoryUsage %> MB</strong>
+
+        </div>
+
+        <div class="sidebar-section">
+
+            <div>CPU Cores</div>
+            <strong><%= cpuCount %></strong>
+
+        </div>
+
+        <div class="sidebar-section">
+
+            <div>Requests</div>
+            <strong><%= requestCount %></strong>
+
+        </div>
+
+        <a href="/logout" class="logout-btn">
+            Logout
+        </a>
+
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+
+            <div class="status">
+                ● Running
             </div>
 
-            <div>
-                <strong>Version:</strong>
-                <%= version %>
-            </div>
-
-            <div>
-                <strong>Hostname:</strong>
-                <%= hostname %>
-            </div>
-
-            <div>
-                <strong>Uptime:</strong>
-                <%= uptime %>
+            <div class="node">
+                Node.js <%= nodeVersion %>
             </div>
 
         </div>
@@ -53,15 +100,11 @@
 
         </form>
 
+        <div class="section-title">
+            Notes
+        </div>
+
         <div class="notes">
-
-            <% if (notes.length === 0) { %>
-
-                <div class="empty">
-                    No notes yet.
-                </div>
-
-            <% } %>
 
             <% notes.forEach(note => { %>
 
@@ -96,7 +139,35 @@
 
         </div>
 
-    </div>
+        <div class="section-title">
+            Deployment History
+        </div>
+
+        <div class="deployments">
+
+            <% deployments.forEach(deployment => { %>
+
+                <div class="deployment">
+
+                    <div>
+                        Version <strong><%= deployment.version %></strong>
+                    </div>
+
+                    <div>
+                        <%= deployment.deployed_at %>
+                    </div>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="/app.js"></script>
 
 </body>
 </html>

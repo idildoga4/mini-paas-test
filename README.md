@@ -1,17 +1,26 @@
 # MiniPaasTest
 
-MiniPaasTest is a modern Notes Application developed for demonstrating the deployment capabilities of the Mini-PaaS platform.
+Modern Mini-PaaS showcase application.
 
 ## Features
 
 - Node.js + Express
 - SQLite database
-- Docker support
-- Dynamic frontend
+- Login system
+- Deployment history
 - Health monitoring
-- Deployment metadata
+- Docker support
+- REST API
+- Live statistics
 
-## Run Locally
+## Login
+
+```txt
+admin
+admin123
+```
+
+## Run
 
 ```bash
 npm install
@@ -22,5 +31,10 @@ npm start
 
 ```bash
 docker build -t minipaas-test .
-docker run -p 8080:80 minipaas-test
+
+docker run -p 8080:80 \
+-v notes-data:/app/database \
+-e ENV=production \
+-e APP_VERSION=3.0.0 \
+minipaas-test
 ```

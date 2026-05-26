@@ -9,42 +9,82 @@ body {
     font-family: Segoe UI, sans-serif;
 }
 
-.container {
+.layout {
 
-    max-width: 900px;
+    display: flex;
 
-    margin: auto;
-
-    padding: 40px;
+    min-height: 100vh;
 }
 
-h1 {
+.sidebar {
+
+    width: 280px;
+
+    background: #111827;
+
+    padding: 30px;
+
+    border-right: 1px solid #1e293b;
+}
+
+.sidebar h2 {
 
     color: #00c28b;
 
-    text-align: center;
-
     margin-bottom: 30px;
 }
 
-.info {
-
-    display: grid;
-
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-
-    gap: 15px;
-
-    margin-bottom: 30px;
-}
-
-.info div {
+.sidebar-section {
 
     background: #1e293b;
 
     padding: 15px;
 
     border-radius: 12px;
+
+    margin-bottom: 15px;
+}
+
+.logout-btn {
+
+    display: block;
+
+    text-align: center;
+
+    background: #ef4444;
+
+    padding: 14px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    color: white;
+
+    margin-top: 20px;
+}
+
+.main {
+
+    flex: 1;
+
+    padding: 40px;
+}
+
+.topbar {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 30px;
+}
+
+.status {
+
+    color: #00c28b;
+
+    font-weight: bold;
 }
 
 .note-form {
@@ -60,11 +100,11 @@ h1 {
 
     flex: 1;
 
-    padding: 14px;
-
-    border-radius: 10px;
+    padding: 15px;
 
     border: none;
+
+    border-radius: 10px;
 
     background: #1e293b;
 
@@ -77,7 +117,7 @@ h1 {
 
     border: none;
 
-    padding: 14px 20px;
+    padding: 15px 25px;
 
     border-radius: 10px;
 
@@ -86,7 +126,17 @@ h1 {
     font-weight: bold;
 }
 
-.notes {
+.section-title {
+
+    font-size: 1.3rem;
+
+    margin-bottom: 15px;
+
+    margin-top: 30px;
+}
+
+.notes,
+.deployments {
 
     display: flex;
 
@@ -95,7 +145,8 @@ h1 {
     gap: 15px;
 }
 
-.note {
+.note,
+.deployment {
 
     background: #1e293b;
 
@@ -122,8 +173,6 @@ h1 {
     color: #94a3b8;
 
     margin-top: 5px;
-
-    font-size: 0.9rem;
 }
 
 .delete-btn {
@@ -141,7 +190,70 @@ h1 {
     cursor: pointer;
 }
 
-.empty {
+.login-body {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    height: 100vh;
+}
+
+.login-box {
+
+    background: #111827;
+
+    padding: 40px;
+
+    border-radius: 16px;
+
+    width: 350px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+.login-box h1 {
+
+    color: #00c28b;
+
+    text-align: center;
+}
+
+.login-box input {
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #1e293b;
+
+    color: white;
+}
+
+.login-box button {
+
+    background: #00c28b;
+
+    border: none;
+
+    padding: 14px;
+
+    border-radius: 10px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.login-info {
 
     text-align: center;
 
