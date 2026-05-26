@@ -1,23 +1,24 @@
 # Python'un resmi, hafif imajını kullan
-# slim = gereksiz paketler yok, imaj boyutu küçük (~50MB vs ~900MB)
 FROM python:3.11-slim
 
 # Container içinde çalışma dizini
-# Bundan sonra yazılan tüm komutlar bu klasörde çalışır
 WORKDIR /app
 
-# Önce sadece requirements.txt kopyala
-# NEDEN? Docker layer cache'i — requirements değişmediği sürece
-# pip install adımı tekrar çalışmaz, build çok daha hızlı olur
+# Requirements dosyasını kopyala
 COPY requirements.txt .
+
+# Paketleri kur
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Şimdi geri kalan tüm dosyaları kopyala
+# Proje dosyalarını kopyala
 COPY . .
 
-# Bu container'ın 80 portunu kullanacağını belirt
-# Bu sadece bir "belge" — docker run'da -p ile bağlamak gerekir
+# Container portu
 EXPOSE 80
 
-# Container başladığında çalışacak komut
-CMD ["python", "app.py"]
+# Health check
+HEALTHCHECK CMD wget --no-verbose --tries=1 --spider http://localhost/health || exit 1
+
+# Production server
+CMD ["gunicorn", "--bind", "0.0.0.0:80", "app:app"]
+
