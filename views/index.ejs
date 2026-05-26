@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Mini PaaS Notes</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1> Mini PaaS Notes App</h1>
+
+        <div class="info">
+
+            <div>
+                <strong>Environment:</strong>
+                <%= environment %>
+            </div>
+
+            <div>
+                <strong>Version:</strong>
+                <%= version %>
+            </div>
+
+            <div>
+                <strong>Hostname:</strong>
+                <%= hostname %>
+            </div>
+
+            <div>
+                <strong>Uptime:</strong>
+                <%= uptime %>
+            </div>
+
+        </div>
+
+        <form action="/notes" method="POST" class="note-form">
+
+            <input
+                type="text"
+                name="title"
+                placeholder="Write a new note..."
+                required
+            >
+
+            <button type="submit">
+                Add Note
+            </button>
+
+        </form>
+
+        <div class="notes">
+
+            <% if (notes.length === 0) { %>
+
+                <div class="empty">
+                    No notes yet.
+                </div>
+
+            <% } %>
+
+            <% notes.forEach(note => { %>
+
+                <div class="note">
+
+                    <div>
+
+                        <div class="note-title">
+                            <%= note.title %>
+                        </div>
+
+                        <div class="note-date">
+                            <%= note.created_at %>
+                        </div>
+
+                    </div>
+
+                    <form
+                        action="/notes/delete/<%= note.id %>"
+                        method="POST"
+                    >
+
+                        <button class="delete-btn">
+                            Delete
+                        </button>
+
+                    </form>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

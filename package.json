@@ -1,0 +1,14 @@
+{
+  "name": "minipaas-test",
+  "version": "2.0.0",
+  "description": "Mini-PaaS Notes Application",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.1.2",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2"
+  }
+}

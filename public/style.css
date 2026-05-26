@@ -1,0 +1,149 @@
+body {
+
+    margin: 0;
+
+    background: #0f172a;
+
+    color: white;
+
+    font-family: Segoe UI, sans-serif;
+}
+
+.container {
+
+    max-width: 900px;
+
+    margin: auto;
+
+    padding: 40px;
+}
+
+h1 {
+
+    color: #00c28b;
+
+    text-align: center;
+
+    margin-bottom: 30px;
+}
+
+.info {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+
+    gap: 15px;
+
+    margin-bottom: 30px;
+}
+
+.info div {
+
+    background: #1e293b;
+
+    padding: 15px;
+
+    border-radius: 12px;
+}
+
+.note-form {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-bottom: 30px;
+}
+
+.note-form input {
+
+    flex: 1;
+
+    padding: 14px;
+
+    border-radius: 10px;
+
+    border: none;
+
+    background: #1e293b;
+
+    color: white;
+}
+
+.note-form button {
+
+    background: #00c28b;
+
+    border: none;
+
+    padding: 14px 20px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+}
+
+.notes {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+.note {
+
+    background: #1e293b;
+
+    padding: 20px;
+
+    border-radius: 14px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+}
+
+.note-title {
+
+    font-size: 1.1rem;
+
+    font-weight: bold;
+}
+
+.note-date {
+
+    color: #94a3b8;
+
+    margin-top: 5px;
+
+    font-size: 0.9rem;
+}
+
+.delete-btn {
+
+    background: #ef4444;
+
+    border: none;
+
+    color: white;
+
+    padding: 10px 14px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+.empty {
+
+    text-align: center;
+
+    color: #94a3b8;
+}
