@@ -17,6 +17,12 @@ const START_TIME = Date.now();
 
 let requestCount = 0;
 
+const fs = require("fs");
+
+if (!fs.existsSync("database")) {
+    fs.mkdirSync("database");
+}
+
 const db = new Database("database/notes.db");
 
 db.prepare(`
