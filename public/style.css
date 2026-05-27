@@ -1,0 +1,261 @@
+body {
+
+    margin: 0;
+
+    background: #0f172a;
+
+    color: white;
+
+    font-family: Segoe UI, sans-serif;
+}
+
+.layout {
+
+    display: flex;
+
+    min-height: 100vh;
+}
+
+.sidebar {
+
+    width: 280px;
+
+    background: #111827;
+
+    padding: 30px;
+
+    border-right: 1px solid #1e293b;
+}
+
+.sidebar h2 {
+
+    color: #00c28b;
+
+    margin-bottom: 30px;
+}
+
+.sidebar-section {
+
+    background: #1e293b;
+
+    padding: 15px;
+
+    border-radius: 12px;
+
+    margin-bottom: 15px;
+}
+
+.logout-btn {
+
+    display: block;
+
+    text-align: center;
+
+    background: #ef4444;
+
+    padding: 14px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    color: white;
+
+    margin-top: 20px;
+}
+
+.main {
+
+    flex: 1;
+
+    padding: 40px;
+}
+
+.topbar {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 30px;
+}
+
+.status {
+
+    color: #00c28b;
+
+    font-weight: bold;
+}
+
+.note-form {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-bottom: 30px;
+}
+
+.note-form input {
+
+    flex: 1;
+
+    padding: 15px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #1e293b;
+
+    color: white;
+}
+
+.note-form button {
+
+    background: #00c28b;
+
+    border: none;
+
+    padding: 15px 25px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+}
+
+.section-title {
+
+    font-size: 1.3rem;
+
+    margin-bottom: 15px;
+
+    margin-top: 30px;
+}
+
+.notes,
+.deployments {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+.note,
+.deployment {
+
+    background: #1e293b;
+
+    padding: 20px;
+
+    border-radius: 14px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+}
+
+.note-title {
+
+    font-size: 1.1rem;
+
+    font-weight: bold;
+}
+
+.note-date {
+
+    color: #94a3b8;
+
+    margin-top: 5px;
+}
+
+.delete-btn {
+
+    background: #ef4444;
+
+    border: none;
+
+    color: white;
+
+    padding: 10px 14px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+.login-body {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    height: 100vh;
+}
+
+.login-box {
+
+    background: #111827;
+
+    padding: 40px;
+
+    border-radius: 16px;
+
+    width: 350px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+.login-box h1 {
+
+    color: #00c28b;
+
+    text-align: center;
+}
+
+.login-box input {
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #1e293b;
+
+    color: white;
+}
+
+.login-box button {
+
+    background: #00c28b;
+
+    border: none;
+
+    padding: 14px;
+
+    border-radius: 10px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.login-info {
+
+    text-align: center;
+
+    color: #94a3b8;
+}

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Mini PaaS Dashboard</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <h2> Mini PaaS</h2>
+
+        <div class="sidebar-section">
+
+            <div>Environment</div>
+            <strong><%= environment %></strong>
+
+        </div>
+
+        <div class="sidebar-section">
+
+            <div>Version</div>
+            <strong><%= version %></strong>
+
+        </div>
+
+        <div class="sidebar-section">
+
+            <div>Hostname</div>
+            <strong><%= hostname %></strong>
+
+        </div>
+
+        <div class="sidebar-section">
+
+            <div>Uptime</div>
+            <strong><%= uptime %></strong>
+
+        </div>
+
+        <div class="sidebar-section">
+
+            <div>Memory Usage</div>
+            <strong><%= memoryUsage %> MB</strong>
+
+        </div>
+
+        <div class="sidebar-section">
+
+            <div>CPU Cores</div>
+            <strong><%= cpuCount %></strong>
+
+        </div>
+
+        <div class="sidebar-section">
+
+            <div>Requests</div>
+            <strong><%= requestCount %></strong>
+
+        </div>
+
+        <a href="/logout" class="logout-btn">
+            Logout
+        </a>
+
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+
+            <div class="status">
+                ● Running
+            </div>
+
+            <div class="node">
+                Node.js <%= nodeVersion %>
+            </div>
+
+        </div>
+
+        <form action="/notes" method="POST" class="note-form">
+
+            <input
+                type="text"
+                name="title"
+                placeholder="Write a new note..."
+                required
+            >
+
+            <button type="submit">
+                Add Note
+            </button>
+
+        </form>
+
+        <div class="section-title">
+            Notes
+        </div>
+
+        <div class="notes">
+
+            <% notes.forEach(note => { %>
+
+                <div class="note">
+
+                    <div>
+
+                        <div class="note-title">
+                            <%= note.title %>
+                        </div>
+
+                        <div class="note-date">
+                            <%= note.created_at %>
+                        </div>
+
+                    </div>
+
+                    <form
+                        action="/notes/delete/<%= note.id %>"
+                        method="POST"
+                    >
+
+                        <button class="delete-btn">
+                            Delete
+                        </button>
+
+                    </form>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+        <div class="section-title">
+            Deployment History
+        </div>
+
+        <div class="deployments">
+
+            <% deployments.forEach(deployment => { %>
+
+                <div class="deployment">
+
+                    <div>
+                        Version <strong><%= deployment.version %></strong>
+                    </div>
+
+                    <div>
+                        <%= deployment.deployed_at %>
+                    </div>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="/app.js"></script>
+
+</body>
+</html>
