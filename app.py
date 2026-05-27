@@ -1,6 +1,4 @@
-from flask import Flask, jsonify
-import os
-import socket
+
 
 app = Flask(__name__)
 
@@ -8,7 +6,7 @@ app = Flask(__name__)
 def home():
     return """
     <!DOCTYPE html>
-    
+    <html>
     <head>
         <title>Mini PaaS - Demo App</title>
         <style>
