@@ -5,7 +5,7 @@ import socket
 app = Flask(__name__)
 
 @app.route("/")
-def home():
+def home()
     return """
     <!DOCTYPE html>
     <html>
