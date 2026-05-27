@@ -8,7 +8,7 @@ app = Flask(__name__)
 def home():
     return """
     <!DOCTYPE html>
-    <html>
+    
     <head>
         <title>Mini PaaS - Demo App</title>
         <style>
