@@ -1,7 +1,7 @@
 {
   "name": "minipaas-test",
   "version": "3.0.0",
-  "description": "Mini-PaaS Notes Dashboard",
+  "description": "Mini-PaaS Notes Dashboard,
   "main": "app.js",
   "scripts": {
     "start": "node app.js"
